@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Matter from "matter-js"
 
@@ -17,11 +17,18 @@ const LETTER_IMAGES: Record<string, string> = {
 }
 
 const NAME = "Akseli Rajahalme"
-const WORDS = NAME.toUpperCase().split(" ")
-const LETTERS = WORDS.join("").split("")
+const FULL_WORDS = NAME.toUpperCase().split(" ")
+// Narrow screens only get the first name
+const SHORT_WORDS = FULL_WORDS.slice(0, 1)
 
-const MAX_SIZE = 140
-const MIN_SIZE = 72
+const MAX_SIZE = 160
+// Smallest letter size for the full name
+const MIN_SIZE = 84
+// Letter size floor on narrow screens (first name only). Big on purpose: the word wraps onto more rows instead
+const NARROW_MIN_SIZE = 112
+// Below this container width the longest word ("RAJAHALME") no longer fits on one row at MIN_SIZE,
+// so only the first name is shown
+const SHORT_BELOW = Math.max(...FULL_WORDS.map((word) => word.length)) * MIN_SIZE
 const WALL = 200
 const MAX_SPEED = 40
 
@@ -31,6 +38,10 @@ let savedState: { x: number; y: number; angle: number }[] | null = null
 export default function PhysicsLetters() {
     const containerRef = useRef<HTMLDivElement>(null)
     const letterRefs = useRef<(HTMLDivElement | null)[]>([])
+    const [short, setShort] = useState(false)
+
+    const words = short ? SHORT_WORDS : FULL_WORDS
+    const letters = words.join("").split("")
 
     useEffect(() => {
         const container = containerRef.current
@@ -49,7 +60,10 @@ export default function PhysicsLetters() {
             let width = container.clientWidth
             let height = container.clientHeight
 
-            const size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, width / 10))
+            // As big as possible while the longest word still fits on one row, up to MAX_SIZE.
+            // On narrow screens never smaller than NARROW_MIN_SIZE; the word wraps instead
+            const longest = Math.max(...words.map((word) => word.length))
+            const size = Math.min(MAX_SIZE, Math.max(short ? NARROW_MIN_SIZE : MIN_SIZE, width / longest))
             const radius = size / 2
 
             // Walls (thick so fast drags can't tunnel through)
@@ -63,12 +77,19 @@ export default function PhysicsLetters() {
             Composite.add(engine.world, walls)
 
             // Lay the letters out so they spell the name (wrapping whole words onto new rows
-            // when they don't fit), resting on the bottom of the container. The last row sits on the floor
+            // when they don't fit), resting on the bottom of the container. The last row sits on the floor.
+            // A word longer than a row is split into row-sized pieces first (e.g. AKSE / LI)
             const maxPerRow = Math.max(1, Math.floor(width / size))
+            const pieces = words.flatMap((word) => {
+                const parts: string[] = []
+                for (let i = 0; i < word.length; i += maxPerRow) parts.push(word.slice(i, i + maxPerRow))
+                return parts
+            })
             const rows: string[][] = [[]]
-            WORDS.forEach((word) => {
+            pieces.forEach((word) => {
                 const row = rows[rows.length - 1]
-                const needed = (row.length ? row.length + 1 : 0) + word.length
+                // Slots already used in this row (letters + spaces), plus a space, plus this word
+                const needed = (row.length ? row.join(" ").length + 1 : 0) + word.length
                 if (row.length && needed > maxPerRow) rows.push([word])
                 else row.push(word)
             })
@@ -94,7 +115,7 @@ export default function PhysicsLetters() {
             const clampY = (y: number) => Math.min(Math.max(y, radius), height - radius)
 
             // Restore where the letters were left last time, otherwise drop them in fresh
-            const restored = savedState?.length === LETTERS.length ? savedState : null
+            const restored = savedState?.length === letters.length ? savedState : null
             const bodies = positions.map(({ x, y }, i) => {
                 const saved = restored?.[i]
                 return Bodies.circle(
@@ -247,29 +268,38 @@ export default function PhysicsLetters() {
             }
         }
 
+        // Runs now and on every resize. Starts the physics once the container
+        // has a size, and switches between the full and short name when the width crosses SHORT_BELOW
+        // (changing `short` re-runs this effect, which rebuilds everything with the other letters).
         let teardown: (() => void) | null = null
-        const waitForSize = new ResizeObserver(() => {
-            if (teardown || !hasSize()) return
-            waitForSize.disconnect()
-            teardown = setup()
-        })
-        if (hasSize()) teardown = setup()
-        else waitForSize.observe(container)
+        const check = () => {
+            if (!hasSize()) return
+            const wantShort = container.clientWidth < SHORT_BELOW
+            if (wantShort !== short) {
+                setShort(wantShort)
+                return
+            }
+            if (!teardown) teardown = setup()
+        }
+        const watchSize = new ResizeObserver(check)
+        watchSize.observe(container)
+        // Also check straight away: resize callbacks don't arrive while the page is in a background tab
+        check()
 
         return () => {
-            waitForSize.disconnect()
+            watchSize.disconnect()
             teardown?.()
         }
-    }, [])
+    }, [short, words, letters.length])
 
     return (
         <div
             ref={containerRef}
             className="relative w-full h-full overflow-hidden select-none pointer-events-none"
             role="img"
-            aria-label={`Interactive letters spelling ${NAME}`}
+            aria-label={`Interactive letters spelling ${short ? NAME.split(" ")[0] : NAME}`}
         >
-            {LETTERS.map((letter, i) => (
+            {letters.map((letter, i) => (
                 <div
                     key={i}
                     ref={(el) => { letterRefs.current[i] = el }}
