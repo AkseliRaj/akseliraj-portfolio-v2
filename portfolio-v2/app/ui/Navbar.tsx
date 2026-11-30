@@ -3,6 +3,7 @@ import NavbarButton from "./NavbarButton";
 import NavbarLogo from "./NavbarLogo";
 import LanguageButton from "./LanguageButton";
 import MobileMenu from "./MobileMenu";
+import StickyHeader from "./StickyHeader";
 import { getDictionary, getLocale } from "../i18n/dictionaries";
 
 import languageIcon from "../../public/languageIcon.svg";
@@ -23,38 +24,40 @@ export default async function Navbar() {
     ];
 
     return (
-        // relative: the mobile menu panel is positioned against the navbar.
-        <nav className="relative flex items-center justify-between gap-2 mx-4 my-5 sm:mx-8 lg:justify-around lg:mx-0 lg:my-7">
-            {/* Hamburger (below lg) sits to the left of the logo. */}
-            <div className="flex shrink-0 items-center gap-2">
-                <MobileMenu links={links} openLabel={t.openMenu} closeLabel={t.closeMenu} />
-                {/* No room for the logo on very narrow screens (under 375px). */}
-                <div className="max-[374px]:hidden">
-                    <NavbarLogo
-                    Logo={Logo}
-                    altText=""
-                    logoText="Akseli Rajahalme"
-                    link={`/${locale}`}
+        <StickyHeader>
+            {/* relative: the mobile menu panel is positioned against the navbar. */}
+            <nav className="relative flex items-center justify-between gap-2 mx-4 sm:mx-8 lg:justify-around lg:mx-0">
+                {/* Hamburger (below lg) sits to the left of the logo. */}
+                <div className="flex shrink-0 items-center gap-2">
+                    <MobileMenu links={links} openLabel={t.openMenu} closeLabel={t.closeMenu} />
+                    {/* No room for the logo on very narrow screens (under 375px). */}
+                    <div className="max-[374px]:hidden">
+                        <NavbarLogo
+                        Logo={Logo}
+                        altText=""
+                        logoText="Akseli Rajahalme"
+                        link={`/${locale}`}
+                        />
+                    </div>
+                </div>
+
+                {/* Desktop: the pill menu. */}
+                <div className="hidden lg:block">
+                    <NavbarMenu links={links} />
+                </div>
+
+                <div className="flex gap-2 sm:gap-3">
+                    <LanguageButton buttonIcon={languageIcon}
+                        altText=""
+                        buttonText={t.switchLanguage}
+                        targetLocale={locale === "fi" ? "en" : "fi"}
+                    />
+                    <NavbarButton buttonIcon={nightIcon}
+                        altText=""
+                        buttonText={t.nightMode}
                     />
                 </div>
-            </div>
-
-            {/* Desktop: the pill menu. */}
-            <div className="hidden lg:block">
-                <NavbarMenu links={links} />
-            </div>
-
-            <div className="flex gap-2 sm:gap-3">
-                <LanguageButton buttonIcon={languageIcon}
-                    altText=""
-                    buttonText={t.switchLanguage}
-                    targetLocale={locale === "fi" ? "en" : "fi"}
-                />
-                <NavbarButton buttonIcon={nightIcon}
-                    altText=""
-                    buttonText={t.nightMode}
-                />
-            </div>
-        </nav>
+            </nav>
+        </StickyHeader>
     )
 }
