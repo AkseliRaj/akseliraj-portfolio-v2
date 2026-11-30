@@ -2,10 +2,10 @@
 import Image from "next/image"
 import clipboardIcon from "../../public/copyIcon.svg"
 
-export default function ClipboardButton({ textToCopy }: { textToCopy: string }) {
+export default function ClipboardButton({ textToCopy, label = "Copy" }: { textToCopy: string; label?: string }) {
 
     return (
-        <button className="transition hover:scale-105 active:scale-95" aria-label={`Copy ${textToCopy}`}>
+        <button className="transition hover:scale-105 active:scale-95" aria-label={`${label} ${textToCopy}`}>
             <Image className="size-4" src={clipboardIcon} alt="" />
         </button>
     )

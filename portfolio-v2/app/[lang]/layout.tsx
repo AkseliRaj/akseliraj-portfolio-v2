@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
-import "./globals.css";
-import Navbar from "./ui/Navbar";
+import "../globals.css";
+import Navbar from "../ui/Navbar";
+import { locales } from "../i18n/config";
+import { getDictionary, getLocale } from "../i18n/dictionaries";
 
 
 const manropeRegular = Manrope({
@@ -9,15 +11,23 @@ const manropeRegular = Manrope({
   subsets: ["latin"],
 })
 
-export const metadata: Metadata = {
-  title: "Akseli Rajahalme",
-  description: "This is going to be my portfolio where i showcase projects ranging from graphics design to web development.",
-};
+// Pre-renders every page once per language (/en/..., /fi/...).
+export async function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export async function generateMetadata(): Promise<Metadata> {
+  const dict = await getDictionary();
+  return {
+    title: "Akseli Rajahalme",
+    description: dict.metadata.description,
+  };
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
-      lang="en"
+      lang={await getLocale()}
       className={`${manropeRegular.variable} h-full antialiased`}
     >
       <body className="bg-[url(/rockBackground.svg)] bg-cover bg-center">

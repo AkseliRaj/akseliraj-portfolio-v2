@@ -3,14 +3,10 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import NavbarLink from "./NavbarLink";
 
-const links = [
-    { link: "/", linkText: "About" },
-    { link: "/projects", linkText: "Projects" },
-    { link: "/photography", linkText: "Photography" },
-    { link: "/contact", linkText: "Contact" },
-];
+type MenuLink = { link: string; linkText: string };
 
-export default function NavbarMenu() {
+// The links come from the (server) Navbar, already translated and prefixed with the language.
+export default function NavbarMenu({ links }: { links: MenuLink[] }) {
     const pathname = usePathname();
 
     // Which link the mouse (or keyboard focus) is on. null = nothing hovered.
@@ -61,6 +57,8 @@ export default function NavbarMenu() {
         // Link widths change when the font finishes loading or the window resizes.
         const observer = new ResizeObserver(placePill);
         observer.observe(menu);
+        // A link can also change size on its own (e.g. when the menu is first shown at lg).
+        menu.querySelectorAll("[data-link]").forEach((link) => observer.observe(link));
         return () => observer.disconnect();
     }, [target]);
 
@@ -69,7 +67,7 @@ export default function NavbarMenu() {
             ref={menuRef}
             onMouseLeave={() => setHovered(null)}
             onBlur={() => setHovered(null)}
-            className="relative flex gap-7 border border-outline rounded-full bg-white drop-shadow-lg"
+            className="relative flex gap-3 xl:gap-7 border border-outline rounded-full bg-white drop-shadow-lg"
         >
             {/* The one shared pill. It comes first in the HTML, so the links are drawn on top of it. */}
             <span

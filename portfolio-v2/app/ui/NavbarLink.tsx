@@ -15,7 +15,7 @@ export default function NavbarLink({ link, linkText, isActive, onHighlight }: Na
             aria-current={isActive ? "page" : undefined}
             onMouseEnter={onHighlight}
             onFocus={onHighlight}
-            className="relative p-2 px-9 rounded-full"
+            className="relative p-2 px-5 whitespace-nowrap rounded-full xl:px-9"
         >
             {linkText}
         </Link>
