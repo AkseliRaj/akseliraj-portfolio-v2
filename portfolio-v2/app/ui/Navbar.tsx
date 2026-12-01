@@ -6,9 +6,9 @@ import MobileMenu from "./MobileMenu";
 import StickyHeader from "./StickyHeader";
 import { getDictionary, getLocale } from "../i18n/dictionaries";
 
-import languageIcon from "../../public/languageIcon.svg";
-import nightIcon from "../../public/moonIcon.svg";
-import Logo from "../../public/catIcon.svg";
+import languageIcon from "../../public/svg/languageIcon.svg";
+import nightIcon from "../../public/svg/moonIcon.svg";
+import Logo from "../../public/svg/catIcon.svg";
 
 
 export default async function Navbar() {

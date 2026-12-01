@@ -4,8 +4,8 @@ import SkillPill from "../ui/SkillPill";
 import PhysicsLetters from "../ui/PhysicsLetters";
 import { getDictionary } from "../i18n/dictionaries";
 
-import InstagramIcon from "../../public/InstagramIcon.svg";
-import GithubIcon from "../../public/githubIcon.svg";
+import InstagramIcon from "../../public/svg/InstagramIcon.svg";
+import GithubIcon from "../../public/svg/githubIcon.svg";
 
 const technologies = [
     "React",

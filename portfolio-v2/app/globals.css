@@ -24,9 +24,6 @@ body {
   letter-spacing: -0.6px;
 }
 
-
-
-/* Hide the page's scrollbar in every browser. The page still scrolls with the wheel, touch and keyboard. */
 html {
   scrollbar-width: none;     /* Firefox, Chrome and Edge 121+, Safari 18.2+ */
   -ms-overflow-style: none;  /* old Edge */

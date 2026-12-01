@@ -4,8 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-import menuIcon from "../../public/menu.svg";
-import closeIcon from "../../public/xmark.svg";
+import menuIcon from "../../public/svg/menu.svg";
+import closeIcon from "../../public/svg/xmark.svg";
 
 type MenuLink = { link: string; linkText: string };
 

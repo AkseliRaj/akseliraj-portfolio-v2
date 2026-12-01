@@ -4,16 +4,16 @@ import Image from "next/image"
 import Matter from "matter-js"
 
 const LETTER_IMAGES: Record<string, string> = {
-    A: "/letters/Pixel.png",
-    E: "/letters/Letter-E.png",
-    H: "/letters/Letter-H.png",
-    I: "/letters/Letter-I.png",
-    J: "/letters/Letter-J.png",
-    K: "/letters/letter-K.png",
-    L: "/letters/Letter-L.png",
-    M: "/letters/Letter-M.png",
-    R: "/letters/Letter-R.png",
-    S: "/letters/Letter-S.png",
+    A: "/png/letters/Original/Letter-A.png",
+    E: "/png/letters/Original/Letter-E.png",
+    H: "/png/letters/Original/Letter-H.png",
+    I: "/png/letters/Original/Letter-I.png",
+    J: "/png/letters/Original/Letter-J.png",
+    K: "/png/letters/Original/Letter-K.png",
+    L: "/png/letters/Original/Letter-L.png",
+    M: "/png/letters/Original/Letter-M.png",
+    R: "/png/letters/Original/Letter-R.png",
+    S: "/png/letters/Original/Letter-S.png",
 }
 
 const NAME = "Akseli Rajahalme"

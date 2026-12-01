@@ -30,7 +30,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       lang={await getLocale()}
       className={`${manropeRegular.variable} h-full antialiased`}
     >
-      <body className="bg-[url(/rockBackground.svg)] bg-cover bg-center">
+      <body className="bg-[url(/svg/rockBackground.svg)] bg-cover bg-center">
       <Navbar />
       {children}
       </body>
