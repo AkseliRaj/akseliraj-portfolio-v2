@@ -26,7 +26,7 @@ export default async function About() {
     const { about: t } = await getDictionary();
 
     return (
-        <div className="relative flex flex-col bg-white border border-outline min-h-screen drop-shadow-lg rounded-t-4xl mx-2 min-[480px]:mx-4 sm:mx-6 lg:mx-10">
+        <div className="relative flex flex-col bg-background border border-outline min-h-screen drop-shadow-lg rounded-t-4xl mx-2 min-[480px]:mx-4 sm:mx-6 lg:mx-10">
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-y-0 lg:gap-x-8">
 

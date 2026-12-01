@@ -28,7 +28,7 @@ export default function LanguageButton({ buttonText, altText, buttonIcon, target
             onClick={rememberChoice}
             className={navbarButtonClass}
         >
-            <Image className="size-4" src={buttonIcon} alt={altText} />
+            <Image className="size-4 dark:invert" src={buttonIcon} alt={altText} />
             <span className={navbarLabelClass}>{buttonText}</span>
         </Link>
     )

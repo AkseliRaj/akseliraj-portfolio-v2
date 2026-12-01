@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "../globals.css";
 import Navbar from "../ui/Navbar";
+import { ThemeScript } from "../ui/ThemeButton";
 import { locales } from "../i18n/config";
 import { getDictionary, getLocale } from "../i18n/dictionaries";
 
@@ -29,8 +30,14 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html
       lang={await getLocale()}
       className={`${manropeRegular.variable} h-full antialiased`}
+      // The theme script sets data-theme on <html> before React loads, so React must accept it.
+      suppressHydrationWarning
     >
-      <body className="bg-[url(/svg/rockBackground.svg)] bg-cover bg-center">
+      <head>
+        <ThemeScript />
+      </head>
+      {/* The rock background image changes with the theme, see globals.css. */}
+      <body className="bg-cover bg-center">
       <Navbar />
       {children}
       </body>

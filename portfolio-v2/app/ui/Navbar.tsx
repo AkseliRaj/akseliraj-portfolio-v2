@@ -1,13 +1,14 @@
 import NavbarMenu from "./NavbarMenu";
-import NavbarButton from "./NavbarButton";
 import NavbarLogo from "./NavbarLogo";
 import LanguageButton from "./LanguageButton";
+import ThemeButton from "./ThemeButton";
 import MobileMenu from "./MobileMenu";
 import StickyHeader from "./StickyHeader";
 import { getDictionary, getLocale } from "../i18n/dictionaries";
 
 import languageIcon from "../../public/svg/languageIcon.svg";
 import nightIcon from "../../public/svg/moonIcon.svg";
+import dayIcon from "../../public/svg/sunIcon.svg";
 import Logo from "../../public/svg/catIcon.svg";
 
 
@@ -52,7 +53,8 @@ export default async function Navbar() {
                         buttonText={t.switchLanguage}
                         targetLocale={locale === "fi" ? "en" : "fi"}
                     />
-                    <NavbarButton buttonIcon={nightIcon}
+                    <ThemeButton darkIcon={nightIcon}
+                        lightIcon={dayIcon}
                         altText=""
                         buttonText={t.nightMode}
                     />

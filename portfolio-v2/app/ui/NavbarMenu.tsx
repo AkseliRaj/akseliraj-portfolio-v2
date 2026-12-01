@@ -67,13 +67,13 @@ export default function NavbarMenu({ links }: { links: MenuLink[] }) {
             ref={menuRef}
             onMouseLeave={() => setHovered(null)}
             onBlur={() => setHovered(null)}
-            className="relative flex gap-3 xl:gap-7 border border-outline rounded-full bg-white drop-shadow-lg"
+            className="relative flex gap-3 xl:gap-7 border border-outline rounded-full bg-background drop-shadow-lg"
         >
             {/* The one shared pill. It comes first in the HTML, so the links are drawn on top of it. */}
             <span
                 ref={pillRef}
                 aria-hidden="true"
-                className="absolute inset-y-0 rounded-full bg-zinc-100 opacity-0 transition-all duration-300 ease-out"
+                className="absolute inset-y-0 rounded-full bg-navbar-pill-background opacity-0 transition-all duration-300 ease-out"
             />
 
             {links.map(({ link, linkText }) => (

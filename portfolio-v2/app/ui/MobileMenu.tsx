@@ -59,9 +59,9 @@ export default function MobileMenu({ links, openLabel, closeLabel }: MobileMenuP
                 aria-controls={panelId}
                 aria-label={isOpen ? closeLabel : openLabel}
                 onClick={() => setOpenOn(isOpen ? null : pathname)}
-                className="flex size-10.5 items-center justify-center border bg-white border-outline rounded-full drop-shadow-lg transition hover:bg-gray-100 active:scale-97"
+                className="flex size-10.5 items-center justify-center border bg-surface border-outline rounded-full drop-shadow-lg transition hover:bg-hover-background active:scale-97"
             >
-                <Image className="size-5" src={isOpen ? closeIcon : menuIcon} alt="" />
+                <Image className="size-5 dark:invert" src={isOpen ? closeIcon : menuIcon} alt="" />
             </button>
 
             {/* Positioned against the <nav> (which is relative): lines up with its left edge, half the screen wide
@@ -69,7 +69,7 @@ export default function MobileMenu({ links, openLabel, closeLabel }: MobileMenuP
                 invisible takes the closed panel out of the tab order and away from screen readers. */}
             <div
                 id={panelId}
-                className={`absolute left-0 w-[50vw] max-[374px]:w-full top-full z-50 mt-3 rounded-3xl border border-outline bg-white p-2 drop-shadow-lg transition-all duration-200 ease-out ${
+                className={`absolute left-0 w-[50vw] max-[374px]:w-full top-full z-50 mt-3 rounded-3xl border border-outline bg-background p-2 drop-shadow-lg transition-all duration-200 ease-out ${
                     isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
                 }`}
             >
@@ -81,8 +81,8 @@ export default function MobileMenu({ links, openLabel, closeLabel }: MobileMenuP
                                 aria-current={pathname === link ? "page" : undefined}
                                 // Tapping the page you're already on doesn't navigate, so close it here too.
                                 onClick={() => setOpenOn(null)}
-                                className={`block rounded-full px-4 py-3 transition hover:bg-zinc-100 ${
-                                    pathname === link ? "bg-zinc-100" : ""
+                                className={`block rounded-full px-4 py-3 transition hover:bg-navbar-pill-background ${
+                                    pathname === link ? "bg-navbar-pill-background" : ""
                                 }`}
                             >
                                 {linkText}

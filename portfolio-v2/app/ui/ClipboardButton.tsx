@@ -6,7 +6,7 @@ export default function ClipboardButton({ textToCopy, label = "Copy" }: { textTo
 
     return (
         <button className="transition hover:scale-105 active:scale-95" aria-label={`${label} ${textToCopy}`}>
-            <Image className="size-4" src={clipboardIcon} alt="" />
+            <Image className="size-4 dark:invert" src={clipboardIcon} alt="" />
         </button>
     )
 }

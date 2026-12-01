@@ -1,15 +1,41 @@
 @import "tailwindcss";
 
+/* dark: utilities follow the theme button (data-theme on <html>), not just the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
   --background: #ffffff;
   --foreground: #2B2B2B;
+  --outline: #EBEBEB;
+  --surface: #FFFFFF;
+  --navbar-pill-background: #EFEFEF;
+  --tech-pill-background: #D0D0D0;
+  --hover-background: #F3F4F6;
+  --page-background: url(/svg/rockBackground.svg);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --background: #3C3C3C;
+  --foreground: #DBDBDB;
+  --outline: #4F4F4F;
+  --surface: #363636;
+  --navbar-pill-background: #323232;
+  --tech-pill-background: #323232;
+  --hover-background: #474747;
+  --page-background: url(/svg/rockBackgroundNegative.svg);
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-manrope-regular);
-  --color-outline: #EBEBEB;
+  --color-outline: var(--outline);
+  --color-surface: var(--surface);
+  --color-navbar-pill-background: var(--navbar-pill-background);
+  --color-tech-pill-background: var(--tech-pill-background);
+  --color-hover-background: var(--hover-background);
 }
 
 @layer base {
@@ -21,6 +47,7 @@
 
 body {
   color: var(--foreground);
+  background-image: var(--page-background);
   letter-spacing: -0.6px;
 }
 

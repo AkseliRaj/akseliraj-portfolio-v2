@@ -3,18 +3,12 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Matter from "matter-js"
 
-const LETTER_IMAGES: Record<string, string> = {
-    A: "/png/letters/Original/Letter-A.png",
-    E: "/png/letters/Original/Letter-E.png",
-    H: "/png/letters/Original/Letter-H.png",
-    I: "/png/letters/Original/Letter-I.png",
-    J: "/png/letters/Original/Letter-J.png",
-    K: "/png/letters/Original/Letter-K.png",
-    L: "/png/letters/Original/Letter-L.png",
-    M: "/png/letters/Original/Letter-M.png",
-    R: "/png/letters/Original/Letter-R.png",
-    S: "/png/letters/Original/Letter-S.png",
-}
+// Each letter has a light-mode ("Original") and a dark-mode ("Negative") image.
+const LETTERS = ["A", "E", "H", "I", "J", "K", "L", "M", "R", "S"]
+const letterImage = (folder: "Original" | "Negative") =>
+    Object.fromEntries(LETTERS.map((l) => [l, `/png/letters/${folder}/Letter-${l}.png`])) as Record<string, string>
+const LETTER_IMAGES = letterImage("Original")
+const LETTER_IMAGES_DARK = letterImage("Negative")
 
 const NAME = "Akseli Rajahalme"
 const FULL_WORDS = NAME.toUpperCase().split(" ")
@@ -305,13 +299,23 @@ export default function PhysicsLetters() {
                     ref={(el) => { letterRefs.current[i] = el }}
                     className="absolute top-0 left-0 opacity-0 cursor-grab touch-none will-change-transform pointer-events-auto"
                 >
+                    {/* Both images are in the page and CSS shows the one for the current theme,
+                        so the letters switch instantly without touching the physics. */}
                     <Image
                         src={LETTER_IMAGES[letter]}
                         alt=""
                         width={124}
                         height={124}
                         draggable={false}
-                        className="w-full h-full pointer-events-none"
+                        className="w-full h-full pointer-events-none dark:hidden"
+                    />
+                    <Image
+                        src={LETTER_IMAGES_DARK[letter]}
+                        alt=""
+                        width={124}
+                        height={124}
+                        draggable={false}
+                        className="w-full h-full pointer-events-none hidden dark:block"
                     />
                 </div>
             ))}
