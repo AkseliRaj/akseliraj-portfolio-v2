@@ -37,6 +37,8 @@ export default function StickyHeader({ children }: { children: ReactNode }) {
             ref={headerRef}
             // Tabbing into the navbar brings it back, so keyboard users never focus something off-screen.
             onFocusCapture={() => setHidden(false)}
+            // Named so page transitions leave the navbar in place and above the sliding page (see globals.css).
+            style={{ viewTransitionName: "site-header" }}
             className={`sticky top-0 z-40 py-5 lg:py-7 transition-transform duration-300 ease-out motion-reduce:transition-none ${
                 hidden ? "max-lg:-translate-y-full" : ""
             }`}

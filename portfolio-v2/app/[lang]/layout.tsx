@@ -36,10 +36,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       <head>
         <ThemeScript />
       </head>
-      {/* The rock background image changes with the theme, see globals.css. */}
       <body className="bg-cover bg-center">
-      <Navbar />
-      {children}
+        <Navbar />
+        {children}
       </body>
     </html>
   );
