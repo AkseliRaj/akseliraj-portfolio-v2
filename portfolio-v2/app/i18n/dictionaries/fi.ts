@@ -10,6 +10,8 @@ const fi: Dictionary = {
     common: {
         copy: "Kopioi",
         contact: "Yhteystiedot",
+        copied: "Kopioitu leikepöydälle.",
+        close: "Sulje",
     },
     navbar: {
         about: "Esittely",

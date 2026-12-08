@@ -7,6 +7,8 @@ const en = {
     common: {
         copy: "Copy",
         contact: "Contact",
+        copied: "Copied to clipboard.",
+        close: "Close",
     },
     navbar: {
         about: "About",

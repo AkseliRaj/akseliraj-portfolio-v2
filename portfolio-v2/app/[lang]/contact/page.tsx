@@ -13,11 +13,11 @@ export default async function Contact() {
                 <div className="flex flex-col gap-1">
                     <div className="flex flex-row gap-4">
                         <p className="font-bold min-w-0 break-words">akseli.rajahalme@gmail.com</p>
-                        <ClipboardButton textToCopy="akseli.rajahalme@gmail.com" label={common.copy} />
+                        <ClipboardButton textToCopy="akseli.rajahalme@gmail.com" label={common.copy} copiedMessage={common.copied} />
                     </div>
                     <div className="flex flex-row gap-4">
                         <p className="font-bold">+358 044 993 7101</p>
-                        <ClipboardButton textToCopy="+358 044 993 7101" label={common.copy} />
+                        <ClipboardButton textToCopy="+358 044 993 7101" label={common.copy} copiedMessage={common.copied} />
                     </div>
                 </div>
                 <ContactForm labels={t.form} />
