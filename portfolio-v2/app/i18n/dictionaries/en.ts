@@ -3,11 +3,15 @@ const en = {
         description:
             "This is going to be my portfolio where i showcase projects ranging from graphics design to web development.",
     },
+    // Strings used on more than one page live here, so each is translated only once.
+    common: {
+        copy: "Copy",
+        contact: "Contact",
+    },
     navbar: {
         about: "About",
         projects: "Projects",
         photography: "Photography",
-        contact: "Contact",
         // The language button always offers the *other* language.
         switchLanguage: "In finnish",
         nightMode: "Night mode",
@@ -17,7 +21,6 @@ const en = {
     about: {
         intro: "Helsinki based programmer & designer who emphasizes user experience in their work.",
         currentJob: "Currently working as a web developer & the head of marketing in AR Isännöinti Oy.",
-        copy: "Copy",
         technologies: "Technologies",
         experienceTitle: "Experience & Studies",
         present: "Present",
@@ -44,6 +47,15 @@ const en = {
                 end: "2025",
             },
         ] as { place: string; role: string; note: string; start: string; end: string | null }[],
+    },
+    contact: {
+        form: {
+            name: "Name / Company",
+            email: "Email",
+            phone: "Phone number",
+            message: "Message",
+            send: "Send message",
+        },
     },
 };
 

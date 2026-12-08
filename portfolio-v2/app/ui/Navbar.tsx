@@ -14,14 +14,14 @@ import Logo from "../../public/svg/catIcon.svg";
 
 export default async function Navbar() {
     const locale = await getLocale();
-    const { navbar: t } = await getDictionary();
+    const { navbar: t, common } = await getDictionary();
 
     // Every link carries the current language, e.g. /fi/projects
     const links = [
         { link: `/${locale}`, linkText: t.about },
         { link: `/${locale}/projects`, linkText: t.projects },
         { link: `/${locale}/photography`, linkText: t.photography },
-        { link: `/${locale}/contact`, linkText: t.contact },
+        { link: `/${locale}/contact`, linkText: common.contact },
     ];
 
     return (

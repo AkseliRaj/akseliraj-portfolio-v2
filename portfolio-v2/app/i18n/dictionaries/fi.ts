@@ -6,11 +6,15 @@ const fi: Dictionary = {
         description:
             "Portfolioni, jossa esittelen projekteja graafisesta suunnittelusta web-kehitykseen.",
     },
+    // Strings used on more than one page live here, so each is translated only once.
+    common: {
+        copy: "Kopioi",
+        contact: "Yhteystiedot",
+    },
     navbar: {
         about: "Esittely",
         projects: "Projektit",
         photography: "Valokuvaus",
-        contact: "Yhteystiedot",
         switchLanguage: "In English",
         nightMode: "Yötila",
         openMenu: "Avaa valikko",
@@ -19,7 +23,6 @@ const fi: Dictionary = {
     about: {
         intro: "Helsinkiläinen ohjelmoija ja suunnittelija, joka painottaa työssään käyttäjäkokemusta.",
         currentJob: "Tällä hetkellä työllistynyt web-kehittäjänä ja markkinointipäällikkönä AR Isännöinti Oy:ssä.",
-        copy: "Kopioi",
         technologies: "Teknologiat",
         experienceTitle: "Kokemus & Opinnot",
         present: "nyt",
@@ -46,6 +49,15 @@ const fi: Dictionary = {
                 end: "2025",
             },
         ],
+    },
+    contact: {
+        form: {
+            name: "Nimi / Yritys",
+            email: "Sähköposti",
+            phone: "Puhelinnumero",
+            message: "Viesti",
+            send: "Lähetä viesti",
+        },
     },
 };
 

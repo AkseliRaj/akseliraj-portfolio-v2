@@ -23,7 +23,7 @@ const technologies = [
 ];
 
 export default async function About() {
-    const { about: t } = await getDictionary();
+    const { about: t, common } = await getDictionary();
 
     return (
         // A fragment, so the columns, the spacer and the physics layer sit straight inside the Page card (see Page.tsx).
@@ -34,18 +34,17 @@ export default async function About() {
                 <div className="flex flex-col gap-5">
                     <div>
                         <h1 className="text-3xl sm:text-4xl mb-4">Akseli Rajahalme</h1>
-                        {/* text-balance evens out the line lengths, so a line never ends with just a word or two. */}
                         <p className="text-balance">{t.intro}</p>
                         <p className="text-balance">{t.currentJob}</p>
                     </div>
                     <div className="flex flex-col gap-1">
                         <div className="flex flex-row gap-4">
                             <p className="font-bold min-w-0 break-words">akseli.rajahalme@gmail.com</p>
-                            <ClipboardButton textToCopy="akseli.rajahalme@gmail.com" label={t.copy} />
+                            <ClipboardButton textToCopy="akseli.rajahalme@gmail.com" label={common.copy} />
                         </div>
                         <div className="flex flex-row gap-4">
                             <p className="font-bold">+358 044 993 7101</p>
-                            <ClipboardButton textToCopy="+358 044 993 7101" label={t.copy} />
+                            <ClipboardButton textToCopy="+358 044 993 7101" label={common.copy} />
                         </div>
                     </div>
                     <div className="flex flex-row flex-wrap gap-4">
