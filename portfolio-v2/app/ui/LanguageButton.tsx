@@ -4,6 +4,7 @@ import Image, { StaticImageData } from "next/image";
 import { usePathname } from "next/navigation";
 import { LOCALE_COOKIE, switchLocaleInPath, type Locale } from "../i18n/config";
 import { navbarButtonClass, navbarLabelClass } from "./NavbarButton";
+import { keepScrollPosition } from "./ScrollToTop";
 
 type LanguageButtonProps = {
     buttonText: string;
@@ -17,6 +18,8 @@ export default function LanguageButton({ buttonText, altText, buttonIcon, target
     const pathname = usePathname();
 
     function rememberChoice() {
+        // Stay at the same spot on the page in the other language.
+        keepScrollPosition();
         // The proxy reads this cookie, so the next visit to "/" opens in the picked language.
         document.cookie = `${LOCALE_COOKIE}=${targetLocale}; path=/; max-age=31536000; samesite=lax`;
     }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "../globals.css";
 import Navbar from "../ui/Navbar";
+import ScrollToTop from "../ui/ScrollToTop";
 import { ThemeScript } from "../ui/ThemeButton";
 import { locales } from "../i18n/config";
 import { getDictionary, getLocale } from "../i18n/dictionaries";
@@ -37,6 +38,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <ThemeScript />
       </head>
       <body className="bg-cover bg-center">
+        <ScrollToTop />
         <Navbar />
         {children}
       </body>

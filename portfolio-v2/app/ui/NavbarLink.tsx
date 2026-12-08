@@ -1,4 +1,4 @@
-import Link from "next/link";
+import PageLink from "./PageLink";
 
 type NavbarLinkProps = {
     link: string;
@@ -9,7 +9,7 @@ type NavbarLinkProps = {
 
 export default function NavbarLink({ link, linkText, isActive, onHighlight }: NavbarLinkProps) {
     return (
-        <Link
+        <PageLink
             href={link}
             data-link={link}
             aria-current={isActive ? "page" : undefined}
@@ -18,6 +18,6 @@ export default function NavbarLink({ link, linkText, isActive, onHighlight }: Na
             className="relative p-2 px-5 whitespace-nowrap rounded-full xl:px-9"
         >
             {linkText}
-        </Link>
+        </PageLink>
     );
 }

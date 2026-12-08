@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
+import PageLink from "./PageLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
@@ -76,7 +76,7 @@ export default function MobileMenu({ links, openLabel, closeLabel }: MobileMenuP
                 <ul className="flex flex-col">
                     {links.map(({ link, linkText }) => (
                         <li key={link}>
-                            <Link
+                            <PageLink
                                 href={link}
                                 aria-current={pathname === link ? "page" : undefined}
                                 // Tapping the page you're already on doesn't navigate, so close it here too.
@@ -86,7 +86,7 @@ export default function MobileMenu({ links, openLabel, closeLabel }: MobileMenuP
                                 }`}
                             >
                                 {linkText}
-                            </Link>
+                            </PageLink>
                         </li>
                     ))}
                 </ul>
