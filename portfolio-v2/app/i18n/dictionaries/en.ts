@@ -9,6 +9,7 @@ const en = {
         contact: "Contact",
         copied: "Copied to clipboard.",
         close: "Close",
+        photography: "Photography"
     },
     navbar: {
         about: "About",
@@ -59,6 +60,18 @@ const en = {
             send: "Send message",
         },
     },
+    photography: {
+        intro: "A collection of both film and digital photography. Akseli is a member of Nuoret Valokuvaajat ry. ",
+        about: "More current photography projects can be found on the Instagram page.",
+        categories: "Categories",
+        categoryList: [
+            { id: "editorial", label: "Editorial" },
+            { id: "street", label: "Street Photography" },
+            { id: "portrait", label: "Portrait" },
+            { id: "real-estate", label: "Real Estate Photography" },
+            { id: "miscellaneous", label: "Miscellaneous" },
+        ],
+    }
 };
 
 export type Dictionary = typeof en;

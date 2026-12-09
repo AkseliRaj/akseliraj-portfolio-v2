@@ -12,6 +12,7 @@ const fi: Dictionary = {
         contact: "Yhteystiedot",
         copied: "Kopioitu leikepöydälle.",
         close: "Sulje",
+        photography: "Valokuvaus"
     },
     navbar: {
         about: "Esittely",
@@ -61,6 +62,18 @@ const fi: Dictionary = {
             send: "Lähetä viesti",
         },
     },
+    photography: {
+        intro: "Kokoelma sekä filmi- että digikuvia. Akseli is a member of Nuoret Valokuvaajat ry.",
+        about: "More current photography projects can be found on the Instagram page.",
+        categories: "Kategoriat",
+        categoryList: [
+            { id: "editorial", label: "Editoriaali" },
+            { id: "street", label: "Katuvalokuvaus" },
+            { id: "portrait", label: "Muotokuva" },
+            { id: "real-estate", label: "Kiinteistövalokuvaus" },
+            { id: "miscellaneous", label: "Sekalaiset" },
+        ],
+    }
 };
 
 export default fi;
