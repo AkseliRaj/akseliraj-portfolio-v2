@@ -1,3 +1,5 @@
+import PageLink from "./PageLink";
+import { getLocale } from "../i18n/dictionaries";
 import Image, { StaticImageData } from "next/image";
 import sample2 from "@/public/png/samplePictures/Rectangle 2.png";
 import sample2a from "@/public/png/samplePictures/Rectangle 2-1.png";
@@ -13,8 +15,6 @@ import sample6b from "@/public/png/samplePictures/Rectangle 6-2.png";
 
 type Photo = { src: StaticImageData; alt: string };
 
-// Sample pictures for now. Static imports give Next the width and height, so nothing jumps while loading.
-// The columns fill top to bottom, left to right, so the order decides which pictures end up side by side.
 const photos: Photo[] = [
     { src: sample2, alt: "Sample photo" },
     { src: sample3, alt: "Sample photo" },
@@ -29,21 +29,26 @@ const photos: Photo[] = [
     { src: sample4, alt: "Sample photo" },
 ];
 
-// A bento-style picture wall: pictures keep their own shape and stack into columns,
-// so tall and short ones fit together without cropping.
-export default function PhotoGrid() {
+export default async function PhotoGrid() {
+    const locale = await getLocale();
+
     return (
         <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4">
             {photos.map((photo, i) => (
-                <Image
+                <PageLink
                     key={i}
-                    src={photo.src}
-                    alt={photo.alt}
-                    placeholder="blur"
-                    sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    // Grows 1.5% on hover, a few pixels on each side.
-                    className="mb-4 w-full h-auto rounded-2xl break-inside-avoid cursor-pointer transition-transform duration-300 ease-out motion-safe:hover:scale-[1.015]"
-                />
+                    // Temporary: every other photo opens the horizontal sample, the rest the vertical one.
+                    href={`/${locale}/photo/${i % 2 === 0 ? "horizontal" : "vertical"}`}
+                    className="block mb-4 break-inside-avoid rounded-2xl"
+                >
+                    <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        placeholder="blur"
+                        sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="w-full h-auto rounded-2xl transition-transform duration-200 ease-out motion-safe:hover:scale-[1.015] motion-safe:active:scale-[0.985]"
+                    />
+                </PageLink>
             ))}
         </div>
     );

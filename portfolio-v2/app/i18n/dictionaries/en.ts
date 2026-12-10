@@ -71,6 +71,11 @@ const en = {
             { id: "real-estate", label: "Real Estate Photography" },
             { id: "miscellaneous", label: "Miscellaneous" },
         ],
+    },
+    photo: {
+        backToGallery: "Back to gallery",
+        nextImage: "Next image",
+        previousImage: "Previous image",
     }
 };
 

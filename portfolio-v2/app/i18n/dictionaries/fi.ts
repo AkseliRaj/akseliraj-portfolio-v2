@@ -73,6 +73,11 @@ const fi: Dictionary = {
             { id: "real-estate", label: "Kiinteistövalokuvaus" },
             { id: "miscellaneous", label: "Sekalaiset" },
         ],
+    },
+    photo: {
+        backToGallery: "Takaisin galleriaan",
+        nextImage: "Seuraava kuva",
+        previousImage: "Edellinen kuva",
     }
 };
 
