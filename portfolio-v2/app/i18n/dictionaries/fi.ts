@@ -76,7 +76,7 @@ const fi: Dictionary = {
         ],
     },
     photo: {
-        backToGallery: "Takaisin galleriaan",
+        backToGallery: "Takaisin",
         nextImage: "Seuraava kuva",
         previousImage: "Edellinen kuva",
         mode: "Kameran malli",
@@ -97,6 +97,11 @@ const fi: Dictionary = {
             { id: "coding", label: "Ohjelmointi" },
             { id: "miscellaneous", label: "Muut" },
         ]
+    },
+    project: {
+        backToGallery: "Takaisin",
+        nextProject: "Seuraava projekti",
+        previousProject: "Edellinen projekti",
     }
 };
 

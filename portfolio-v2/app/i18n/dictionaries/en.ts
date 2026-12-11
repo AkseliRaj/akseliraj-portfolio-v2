@@ -75,7 +75,7 @@ const en = {
         ],
     },
     photo: {
-        backToGallery: "Back to gallery",
+        backToGallery: "Back",
         nextImage: "Next image",
         previousImage: "Previous image",
         mode: "Camera model",
@@ -96,6 +96,11 @@ const en = {
             { id: "coding", label: "Coding" },
             { id: "miscellaneous", label: "Miscellaneous" },
         ]
+    },
+    project: {
+        backToGallery: "Back",
+        nextProject: "Next project",
+        previousProject: "Previous project",
     }
 };
 
