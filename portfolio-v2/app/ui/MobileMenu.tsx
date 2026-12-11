@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import PageLink from "./PageLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { getActiveLink } from "./activeLink";
 
 import menuIcon from "../../public/svg/menu.svg";
 import closeIcon from "../../public/svg/xmark.svg";
@@ -23,6 +24,9 @@ export default function MobileMenu({ links, openLabel, closeLabel }: MobileMenuP
     // switch, the back button) the pathname no longer matches, so the menu closes by itself.
     const [openOn, setOpenOn] = useState<string | null>(null);
     const isOpen = openOn === pathname;
+
+    // The link for this page or the section it belongs to (a photo page highlights Photography).
+    const activeLink = getActiveLink(pathname, links.map(({ link }) => link));
 
     const rootRef = useRef<HTMLDivElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
@@ -78,11 +82,11 @@ export default function MobileMenu({ links, openLabel, closeLabel }: MobileMenuP
                         <li key={link}>
                             <PageLink
                                 href={link}
-                                aria-current={pathname === link ? "page" : undefined}
+                                aria-current={activeLink === link ? "page" : undefined}
                                 // Tapping the page you're already on doesn't navigate, so close it here too.
                                 onClick={() => setOpenOn(null)}
                                 className={`block rounded-full px-4 py-3 transition hover:bg-navbar-pill-background ${
-                                    pathname === link ? "bg-navbar-pill-background" : ""
+                                    activeLink === link ? "bg-navbar-pill-background" : ""
                                 }`}
                             >
                                 {linkText}

@@ -2,18 +2,21 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import NavbarLink from "./NavbarLink";
+import { getActiveLink } from "./activeLink";
 
 type MenuLink = { link: string; linkText: string };
 
 // The links come from the (server) Navbar, already translated and prefixed with the language.
 export default function NavbarMenu({ links }: { links: MenuLink[] }) {
     const pathname = usePathname();
+    // The link for this page or the section it belongs to (a photo page highlights Photography).
+    const activeLink = getActiveLink(pathname, links.map(({ link }) => link));
 
     // Which link the mouse (or keyboard focus) is on. null = nothing hovered.
     const [hovered, setHovered] = useState<string | null>(null);
 
     // The pill follows the hovered link, and falls back to the current page.
-    const target = hovered ?? pathname;
+    const target = hovered ?? activeLink;
 
     // Refs give us the real DOM elements, so we can measure and move them.
     const menuRef = useRef<HTMLDivElement>(null);
@@ -81,7 +84,7 @@ export default function NavbarMenu({ links }: { links: MenuLink[] }) {
                     key={link}
                     link={link}
                     linkText={linkText}
-                    isActive={pathname === link}
+                    isActive={activeLink === link}
                     onHighlight={() => setHovered(link)}
                 />
             ))}

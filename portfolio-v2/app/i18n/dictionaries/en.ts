@@ -76,6 +76,13 @@ const en = {
         backToGallery: "Back to gallery",
         nextImage: "Next image",
         previousImage: "Previous image",
+        mode: "Camera model",
+        focalLength: "Focal length",
+        fStop: "F-Stop",
+        exposure: "Exposure time",
+        iso: "ISO",
+        copyright: "© 2026 Akseli Rajahalme. All rights reserved.",
+        rights: "Photographs may not be copied, reproduced or used without written permission."
     }
 };
 

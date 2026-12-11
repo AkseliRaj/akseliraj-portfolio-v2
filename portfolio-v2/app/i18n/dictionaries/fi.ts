@@ -78,6 +78,14 @@ const fi: Dictionary = {
         backToGallery: "Takaisin galleriaan",
         nextImage: "Seuraava kuva",
         previousImage: "Edellinen kuva",
+        mode: "Kameran malli",
+        focalLength: "Polttoväli",
+        fStop: "Aukko",
+        exposure: "Valotusaika",
+        iso: "ISO",
+        copyright: "© 2026 Akseli Rajahalme. Kaikki oikeudet pidätetään.",
+        rights: "Valokuvien kopiointi tai käyttö ilman kirjallista lupaa on kielletty."
+
     }
 };
 
