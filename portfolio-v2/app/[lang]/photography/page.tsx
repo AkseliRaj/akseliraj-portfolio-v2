@@ -23,7 +23,7 @@ export default async function Photography() {
                 />
             </div>
             <div className="flex flex-col items-start gap-4 sm:gap-6">
-                <h2 className="text-3xl sm:text-4xl">{t.categories}</h2>
+                <h2 className="text-3xl sm:text-4xl">{common.categories}</h2>
                 <div className="flex flex-wrap gap-2 max-w-sm">
                     {t.categoryList.map((category) => (
                         <CategoryPill key={category.id} label={category.label} />

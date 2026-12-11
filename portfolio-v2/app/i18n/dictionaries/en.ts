@@ -9,7 +9,10 @@ const en = {
         contact: "Contact",
         copied: "Copied to clipboard.",
         close: "Close",
-        photography: "Photography"
+        photography: "Photography",
+        projects: "Projects",
+        categories: "Categories",
+
     },
     navbar: {
         about: "About",
@@ -63,7 +66,6 @@ const en = {
     photography: {
         intro: "A collection of both film and digital photography. Akseli is a member of Nuoret Valokuvaajat ry. ",
         about: "More current photography projects can be found on the Instagram page.",
-        categories: "Categories",
         categoryList: [
             { id: "editorial", label: "Editorial" },
             { id: "street", label: "Street Photography" },
@@ -83,6 +85,17 @@ const en = {
         iso: "ISO",
         copyright: "© 2026 Akseli Rajahalme. All rights reserved.",
         rights: "Photographs may not be copied, reproduced or used without written permission."
+    },
+    projects: {
+        intro: "Send me a message and book a free evalution on the project you’re thinking about.",
+        contactMe: "Contact me",
+        categoryList: [
+            { id: "webdev", label: "Web development" },
+            { id: "graphic-design", label: "Graphic design" },
+            { id: "marketing", label: "Marketing" },
+            { id: "coding", label: "Coding" },
+            { id: "miscellaneous", label: "Miscellaneous" },
+        ]
     }
 };
 

@@ -12,7 +12,9 @@ const fi: Dictionary = {
         contact: "Yhteystiedot",
         copied: "Kopioitu leikepöydälle.",
         close: "Sulje",
-        photography: "Valokuvaus"
+        photography: "Valokuvaus",
+        projects: "Projektit",
+        categories: "Kategoriat",
     },
     navbar: {
         about: "Esittely",
@@ -63,9 +65,8 @@ const fi: Dictionary = {
         },
     },
     photography: {
-        intro: "Kokoelma sekä filmi- että digikuvia. Akseli is a member of Nuoret Valokuvaajat ry.",
-        about: "More current photography projects can be found on the Instagram page.",
-        categories: "Kategoriat",
+        intro: "Kokoelma sekä filmi- että digikuvia. Akseli on Nuoret Valokuvaajat ry:n jäsen.",
+        about: "Lisää ajankohtaisia ​​valokuvausprojekteja löytyy Instagram-sivulta.",
         categoryList: [
             { id: "editorial", label: "Editoriaali" },
             { id: "street", label: "Katuvalokuvaus" },
@@ -85,7 +86,17 @@ const fi: Dictionary = {
         iso: "ISO",
         copyright: "© 2026 Akseli Rajahalme. Kaikki oikeudet pidätetään.",
         rights: "Valokuvien kopiointi tai käyttö ilman kirjallista lupaa on kielletty."
-
+    },
+    projects: {
+        intro: "Lähetä minulle viesti ja varaa ilmainen arvio suunnittelemastasi projektista.",
+        contactMe: "Ota yhteyttä",
+        categoryList: [
+            { id: "webdev", label: "Web-kehitys" },
+            { id: "graphic-design", label: "Graafinen suunnittelu" },
+            { id: "marketing", label: "Markkinointi" },
+            { id: "coding", label: "Ohjelmointi" },
+            { id: "miscellaneous", label: "Muut" },
+        ]
     }
 };
 
